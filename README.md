@@ -75,7 +75,7 @@ Python CLI tool for automating bi-weekly invoice generation from schedule emails
 python tests/test.py
 ```
 
-18 tests covering email parsing, pay periods, totals, data file protection and the invoice sheet layout. The first two check that `.env` is filled in; the rest use fake IMAP, Drive and Sheets clients and a temporary folder, so they never touch your real data or Google account.
+19 tests covering email parsing, pay periods, totals, data file protection, failed saves and the invoice sheet layout. The first two check that `.env` is filled in; the rest use fake IMAP, Drive and Sheets clients and a temporary folder, so they never touch your real data or Google account.
 
 ## License
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge&logo=mit)](https://opensource.org/licenses/MIT)

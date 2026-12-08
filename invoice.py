@@ -820,13 +820,14 @@ class BiWeeklyInvoiceAutomator:
     return None
 
   def mark_invoice_generated(self, period_key):
-    """Mark that an invoice has been generated for this period"""
+    """Mark that an invoice has been generated for this period. Returns False if it couldn't be saved."""
     all_shifts_data = self.load_shifts_data()
 
     if period_key in all_shifts_data:
       all_shifts_data[period_key]['invoice_generated'] = True
       all_shifts_data[period_key]['hourly_rate'] = self.HOURLY_RATE
-      self.save_shifts_data(all_shifts_data)
+      if not self.save_shifts_data(all_shifts_data):
+        return False
       print(f"Marked invoice as generated for period {period_key}")
       return True
 
@@ -1045,8 +1046,13 @@ class BiWeeklyInvoiceAutomator:
       sheets_service.spreadsheets().values().batchUpdate(
         spreadsheetId=spreadsheet_id, body=body).execute()
 
-      # Save the updated invoice counter
-      self.save_invoice_counter(invoice_number)
+      # Save the updated invoice counter. If that fails, stop: the next run would reuse this number,
+      # so nothing may be marked or emailed. The next run fills a fresh copy with the same number.
+      if not self.save_invoice_counter(invoice_number):
+        print_error(f"Invoice #{invoice_number:04d} was written to the sheet, but the invoice counter couldn't be saved.")
+        print("Nothing was emailed and the pay period wasn't marked as invoiced. Fix the problem above and generate it again;")
+        print(f"the unsent sheet (ID {spreadsheet_id}) can be deleted from Google Drive.")
+        return None
 
       print(f"Updated {len(updates)} ranges in spreadsheet")
       print_success(f"Invoice #{invoice_number:04d} created with date {invoice_date}")
@@ -2093,8 +2099,17 @@ Best regards,
       if invoice_number is None:
         return False
 
-      # IMPORTANT: Mark invoice as generated to prevent duplicate processing
-      self.mark_invoice_generated(period_key)
+      # IMPORTANT: Mark invoice as generated to prevent duplicate processing. If that can't be saved,
+      # stop before emailing: the period would come up again and be invoiced a second time.
+      if not self.mark_invoice_generated(period_key):
+        print_error(f"Invoice #{invoice_number:04d} was created, but the pay period couldn't be marked as invoiced.")
+        # Give the number back so the retry reuses it instead of leaving a gap
+        if self.save_invoice_counter(invoice_number - 1):
+          print(f"Nothing was emailed. Fix the problem above and generate it again; it will reuse #{invoice_number:04d}.")
+        else:
+          print(f"Nothing was emailed. Fix the problem above and generate it again; #{invoice_number:04d} will be skipped.")
+        print(f"The unsent sheet (ID {new_sheet_id}) can be deleted from Google Drive.")
+        return False
       print_success("Invoice updated successfully!")
 
       if send_email and recipient_email:

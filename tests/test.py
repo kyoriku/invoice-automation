@@ -905,6 +905,53 @@ def test_invoice_sheet_layout():
     print(f"{GREEN}Invoice #, date, 14 rows and totals land in the template's cells{RESET}")
 
 
+def test_invoice_save_failures():
+    """If the invoice counter or the period can't be saved, nothing is emailed and the retry reuses the number"""
+    print("\nTesting invoice save failures...")
+    with tempfile.TemporaryDirectory() as tmp:
+        automator = make_automator(tmp)
+        sheets, drive = FakeSheets(), FakeDrive()
+        automator.authenticate_google_sheets = lambda: (sheets, drive)
+        sent = []
+        automator.export_and_send_invoice = lambda sheet_id, period, number, *rest: sent.append(number) or True
+        with open(automator.INVOICE_COUNTER_FILE, "w") as f:
+            json.dump({"next_invoice_number": 39}, f)
+        with quiet():
+            for day in (9, 10, 11):
+                automator.add_shift_manually(date(2026, 11, day), "8:00am", "3:00pm")
+
+        def generate():
+            with scripted("1") as output:  # review screen: looks good
+                ok = automator.generate_invoice_for_period("2026_11_07", "template-id", "user", "pw", "r@example.com", True)
+            return ok, output.getvalue()
+
+        # The counter can't be saved: stop before marking or emailing, so #0039 isn't used twice
+        real_save_counter = automator.save_invoice_counter
+        automator.save_invoice_counter = lambda number: False
+        ok, output = generate()
+        assert not ok and "the invoice counter couldn't be saved" in output, output
+        automator.save_invoice_counter = real_save_counter
+        assert sent == [] and automator.load_invoice_counter() == 39
+        assert not automator.load_shifts_data()["2026_11_07"]["invoice_generated"]
+
+        # The period can't be marked: stop before emailing, and give the number back
+        real_save_shifts = automator.save_shifts_data
+        automator.save_shifts_data = lambda data: False
+        ok, output = generate()
+        assert not ok and "it will reuse #0039" in output, output
+        automator.save_shifts_data = real_save_shifts
+        assert sent == [] and automator.load_invoice_counter() == 39
+        assert not automator.load_shifts_data()["2026_11_07"]["invoice_generated"]
+
+        # Once saving works again, the retry goes out once, as #0039
+        ok, output = generate()
+        assert ok, output
+        assert sent == [39] and automator.load_invoice_counter() == 40
+        assert automator.load_shifts_data()["2026_11_07"]["invoice_generated"]
+        assert sheets.updates[-1][1]["data"][0] == {"range": "G3", "values": [["INVOICE #0039"]]}
+    print(f"{GREEN}Failed saves stop the invoice before it's emailed, and the retry keeps the number{RESET}")
+
+
 TESTS = [
     ("Environment Variables", test_environment_variables),
     ("Automator Initialization", test_automator_initialization),
@@ -924,6 +971,7 @@ TESTS = [
     ("Ready to Invoice", test_ready_to_invoice),
     ("Deleted Shifts", test_deleted_shift_stays_deleted),
     ("Invoice Sheet Layout", test_invoice_sheet_layout),
+    ("Invoice Save Failures", test_invoice_save_failures),
 ]
 
 
