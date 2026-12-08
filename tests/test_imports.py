@@ -26,9 +26,12 @@ try:
     from email import encoders
     import smtplib
     import re
-    from datetime import datetime, timedelta
+    from datetime import date, datetime, timedelta
+    from decimal import Decimal, ROUND_HALF_UP
     import os
     import json
+    import shutil
+    import tempfile
     import sys
     print(f"{GREEN}Built-in modules imported successfully{RESET}")
     
