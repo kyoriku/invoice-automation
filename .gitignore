@@ -18,9 +18,15 @@ env/
 credentials.json
 token.json
 
-# Data files
-shifts_data.json
-invoice_counter.json
+# Data files (real shifts, rates and invoice numbers), including copies and the pre-upgrade backup
+shifts_data*.json
+invoice_counter*.json
+
+# Temp files from atomic saves
+*.tmp
+
+# Copy of the last schedule email the parser couldn't read (a real email)
+last_unparsed_email.html
 
 # Generated invoices
 *.pdf
