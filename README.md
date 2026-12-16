@@ -71,6 +71,8 @@ Python CLI tool for automating bi-weekly invoice generation from schedule emails
 
 ## Demo
 
+https://github.com/user-attachments/assets/487b60f2-390f-4f1c-8f61-746f908efb38
+
 ```bash
 python demo.py
 ```
