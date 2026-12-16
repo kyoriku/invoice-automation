@@ -34,3 +34,6 @@ last_unparsed_email.html
 
 # Backup files
 backup/
+
+# Invoice sheets saved by demo mode
+demo/output/

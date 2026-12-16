@@ -952,6 +952,29 @@ def test_invoice_save_failures():
     print(f"{GREEN}Failed saves stop the invoice before it's emailed, and the retry keeps the number{RESET}")
 
 
+def test_demo_mode():
+    """demo.py runs the real menu on the sample emails: invoices the complete period, skips the re-sent week, emails nothing"""
+    print("\nTesting demo mode...")
+    import invoice
+    from src.demo import main as run_demo
+    with tempfile.TemporaryDirectory() as tmp:
+        output_dir = os.path.join(tmp, "output")
+        # Menu 1 (process emails), 1 (looks good), y (send), then 8 (exit)
+        with scripted("1", "1", "y", "8") as output:
+            automator = run_demo(data_dir=tmp, output_dir=output_dir)
+        assert invoice.BiWeeklyInvoiceAutomator is BiWeeklyInvoiceAutomator  # the real class is put back
+        data = automator.load_shifts_data()
+        assert data["2026_11_07"]["invoice_generated"]
+        assert len(data["2026_11_07"]["shifts"]) == 10  # the open shift on offer isn't counted
+        assert data["2026_11_21"]["weeks_received"] == 1  # the next period has started, not ready yet
+        text = output.getvalue()
+        assert "INVOICE #0003" in text and "$1,935.13" in text, text
+        assert "already stored and invoice has been generated" in text  # the re-sent week changes nothing
+        assert "no email sent" in text
+        assert os.listdir(output_dir) == ["Alex Sample Invoice 2026_11_20.csv"]
+    print(f"{GREEN}Demo mode invoiced the sample period in a temporary folder and sent nothing{RESET}")
+
+
 TESTS = [
     ("Environment Variables", test_environment_variables),
     ("Automator Initialization", test_automator_initialization),
@@ -972,6 +995,7 @@ TESTS = [
     ("Deleted Shifts", test_deleted_shift_stays_deleted),
     ("Invoice Sheet Layout", test_invoice_sheet_layout),
     ("Invoice Save Failures", test_invoice_save_failures),
+    ("Demo Mode", test_demo_mode),
 ]
 
 
