@@ -1,0 +1,78 @@
+Content-Type: multipart/alternative;
+ boundary="===============3473725376403271289=="
+MIME-Version: 1.0
+From: Homebase <noreply@joinhomebase.com>
+To: alex.sample@example.com
+Subject: New schedule for Acme Robotics
+Date: Tue, 17 Nov 2026 09:12:40 -0500
+
+--===============3473725376403271289==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+Alex, check out your upcoming shifts at Acme Robotics.
+
+View schedule
+
+Need extra hours?
+
+Claim open shifts
+--===============3473725376403271289==
+Content-Type: text/html; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8">
+  <title>New schedule for Acme Robotics &#128197;</title>
+  <style>
+    @media only screen and (max-width:620px) {
+      .hb-stack { display:block !important; width:100% !important; }
+      .hb-shift-main { display:block !important; width:auto !important; }
+    }
+  </style>
+</head>
+<body class="body hb-page" style="margin:0; padding:0; background-color:#ebe9ef;">
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#ebe9ef; opacity:0;">
+    Alex, check out your upcoming shifts at Acme Robotics.
+  </div>
+  <table role="presentation" class="hb-page" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td align="center" class="hb-font" style="padding-top:16px; font-size:28px; line-height:38px; font-weight:500;">
+        Upcoming shifts at Acme Robotics
+      </td>
+    </tr>
+    <tr>
+      <td align="center" class="hb-font" style="padding-top:4px; font-size:16px; line-height:24px; font-weight:500;">
+        Monday, November 16 - Sunday, November 22
+      </td>
+    </tr>
+    <tr><td align="center"><a href="#" class="hb-font"><span class="gmail-screen"><span class="gmail-difference">View schedule</span></span></a></td></tr>
+    <tr><td style="padding-top:32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" class="hb-font hb-shift-main" style="font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:500; color:#2c2935;"><span style="display:block; font-weight:700;">Mon Nov 16</span><span style="display:block;">08:00AM-03:00PM</span></td>
+</tr></table></td></tr>
+<tr><td height="24" style="height:24px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" class="hb-font hb-shift-main" style="font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:500; color:#2c2935;"><span style="display:block; font-weight:700;">Tue Nov 17</span><span style="display:block;">08:00AM-03:00PM</span></td>
+</tr></table></td></tr>
+<tr><td height="24" style="height:24px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" class="hb-font hb-shift-main" style="font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:500; color:#2c2935;"><span style="display:block; font-weight:700;">Wed Nov 18</span><span style="display:block;">08:00AM-03:30PM</span></td>
+</tr></table></td></tr>
+<tr><td height="24" style="height:24px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" class="hb-font hb-shift-main" style="font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:500; color:#2c2935;"><span style="display:block; font-weight:700;">Thu Nov 19</span><span style="display:block;">08:00AM-03:00PM</span></td>
+</tr></table></td></tr>
+<tr><td height="24" style="height:24px; font-size:0; line-height:0;">&nbsp;</td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" class="hb-font hb-shift-main" style="font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:500; color:#2c2935;"><span style="display:block; font-weight:700;">Fri Nov 20</span><span style="display:block;">08:00AM-03:00PM</span></td>
+</tr></table></td></tr>
+<tr><td height="24" style="height:24px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+    </table></td></tr>
+
+  </table>
+  <table role="presentation" width="100%"><tr><td align="center"><a href="#" class="hb-font">Manage notifications</a></td></tr>
+  <tr><td align="center" class="hb-font">&copy; Pioneer Works, Inc.<br>835 Howard St 2nd Floor<br>San Francisco, CA 94103</td></tr></table>
+</body>
+</html>
+--===============3473725376403271289==--

@@ -69,13 +69,23 @@ Python CLI tool for automating bi-weekly invoice generation from schedule emails
 
 `.env`, `credentials.json`, `token.json` and the data files are gitignored.
 
+## Demo
+
+https://github.com/user-attachments/assets/487b60f2-390f-4f1c-8f61-746f908efb38
+
+```bash
+python demo.py
+```
+
+Runs the real menu on four sample schedule emails in `demo/emails`, for a made-up person and company. No `.env`, `credentials.json`, Gmail login or Google account is needed, only the dependencies from step 1. Gmail and Google Sheets are swapped for local stand-ins (`src/demo.py`), so `invoice.py` runs unchanged. Shifts and the invoice counter go in a temporary folder that's deleted on exit, the filled invoice sheet is shown and saved to `demo/output` as a CSV, and nothing is emailed. Pick option 1 to process the emails, then 5 and 6 to see the pay periods and the tax summary.
+
 ## Testing
 
 ```bash
 python tests/test.py
 ```
 
-19 tests covering email parsing, pay periods, totals, data file protection, failed saves and the invoice sheet layout. The first two check that `.env` is filled in; the rest use fake IMAP, Drive and Sheets clients and a temporary folder, so they never touch your real data or Google account.
+20 tests covering email parsing, pay periods, totals, data file protection, failed saves, the invoice sheet layout and demo mode. The first two check that `.env` is filled in; the rest use fake IMAP, Drive and Sheets clients and a temporary folder, so they never touch your real data or Google account.
 
 ## License
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge&logo=mit)](https://opensource.org/licenses/MIT)
